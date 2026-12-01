@@ -9,7 +9,6 @@ CREATE TABLE users (
     id             SERIAL PRIMARY KEY,
     name           TEXT NOT NULL UNIQUE,
     surname        TEXT NOT NULL UNIQUE,
-    username       TEXT NOT NULL UNIQUE,
     email          TEXT NOT NULL UNIQUE,
     password_hash  TEXT NOT NULL,
     interests      TEXT,
