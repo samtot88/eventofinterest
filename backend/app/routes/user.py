@@ -16,11 +16,16 @@ users: dict[str, UserSaved] = {}
 
 
 @router.post("/signup", status_code=status.HTTP_201_CREATED)
-def signupUser(dati: NewUser) -> User:
-    if dati.email in users:
+def signup_user(dati: NewUser, db: Session = Depends(get_db)) -> User:
+    user = db.scalar(select(UsersDB)
+        .where(UsersDB.email == dati.email))
+    if user is not None:
         raise HTTPException(status_code=409, detail="Email già presente")
-    user = UserSaved(name=dati.name, surname=dati.surname, email=dati.email, password_hash=check_hash(dati.password))
-    users[user.email] = user
+    user = UsersDB(name=dati.name, surname=dati.surname, email=dati.email, password_hash=check_hash(dati.password))
+    # users[user.email] = user
+    db.add(user)
+    db.commit()
+    db.refresh(user)
     print(user)  # provvisoria: per vedere, nel terminale del server, cosa è finito nel dizionario
     return user
 
@@ -35,7 +40,7 @@ def login(req: LoginRequest, db: Session = Depends(get_db)) -> AuthToken:
     user = db.scalar(select(UsersDB)
     .where(UsersDB.email == req.email))
 
-    if user is None or not check_psw(req.password, req.password_hash):
+    if user is None or not check_psw(req.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Email o password errati")
     return AuthToken(access_token=create_jwt(user.email), token_type="bearer")
 

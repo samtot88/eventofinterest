@@ -17,7 +17,6 @@ class UsersDB(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(Text, unique=True)
     surname: Mapped[str] = mapped_column(Text, unique=True)
-    username: Mapped[str] = mapped_column(Text, unique=True)
     email: Mapped[str] = mapped_column(Text, unique=True)
     password_hash: Mapped[str]
     interests: Mapped[str | None]

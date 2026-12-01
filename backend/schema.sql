@@ -1,3 +1,4 @@
+--      dropdb eventofinterest
 --      createdb eventofinterest
 --      psql -d eventofinterest -f schema.sql
 -- ============================================================

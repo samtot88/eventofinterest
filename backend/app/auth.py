@@ -69,20 +69,20 @@ def current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(controllore),
     db: Session = Depends(get_db),
 ) -> UsersDB:
-    username = (
+    email = (
         read_jwt(credentials.credentials)
         if credentials is not None
         else None
     )
 
-    if username is None:
+    if email is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Credenziali non valide",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    user = db.scalar(select(UsersDB).where(UsersDB.username == username))
+    user = db.scalar(select(UsersDB).where(UsersDB.email == email))
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
