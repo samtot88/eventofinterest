@@ -4,6 +4,15 @@ from pydantic import BaseModel, ConfigDict, Field
 
 ## DTO Response - Request
 
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+class AuthToken(BaseModel):
+    access_token: str
+    token_type: str
+
 class NewUser(BaseModel): #signup
     name: str = Field(min_length=3, max_length=30)
     surname: str = Field(min_length=3, max_length=30)

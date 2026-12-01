@@ -1,11 +1,11 @@
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from modelli import UsersDB
 from database import get_db
-from schemi import NewUser, User, UserSaved
-from auth import check_hash
-from pydantic import BaseModel, ConfigDict, Field
+from schemi import AuthToken, LoginRequest, NewUser, User, UserSaved
+from auth import check_hash, check_psw, create_jwt, current_user
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -22,4 +22,24 @@ def signupUser(dati: NewUser) -> User:
     user = UserSaved(name=dati.name, surname=dati.surname, email=dati.email, password_hash=check_hash(dati.password))
     users[user.email] = user
     print(user)  # provvisoria: per vedere, nel terminale del server, cosa è finito nel dizionario
+    return user
+
+# LOGIN
+# Il login
+# riceve le credenziali (username e password, in JSON) e fa tre cose: 
+# cerca l'utente, controlla la password, stampa il biglietto. 
+# Gli attrezzi sono già in auth.py: check_pwd controlla, crea_biglietto stampa.
+@router.post("/login")
+def login(req: LoginRequest, db: Session = Depends(get_db)) -> AuthToken:
+    # user = users.get(req.email)
+    user = db.scalar(select(UsersDB)
+    .where(UsersDB.email == req.email))
+
+    if user is None or not check_psw(req.password, req.password_hash):
+        raise HTTPException(status_code=401, detail="Email o password errati")
+    return AuthToken(access_token=create_jwt(user.email), token_type="bearer")
+
+# PROFILE
+@router.get("/me")
+def user_profile(user: UserSaved = Depends(current_user)) -> User:
     return user

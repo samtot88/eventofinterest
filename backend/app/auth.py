@@ -65,7 +65,7 @@ def read_jwt(biglietto: str) -> str | None: #restituisce l'username o l'email
 controllore = HTTPBearer(auto_error=False)
 
 #restituisce l'oggetto user del DB
-def get_current_user(
+def current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(controllore),
     db: Session = Depends(get_db),
 ) -> UsersDB:
