@@ -18,7 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from database import get_db
-from modelli import BambinoDB, UsersDB
+from modelli import UsersDB
 
 load_dotenv()
 SECRET_KEY = os.environ.get("SECRET_KEY")

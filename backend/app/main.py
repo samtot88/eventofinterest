@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.app.routes import signup
+from routes import user
 
 app = FastAPI(title="Event of Interest")
 
@@ -12,7 +12,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(signup.router)
+app.include_router(user.router)
 
 @app.get("/salute")
 def salute() -> dict[str, str]:

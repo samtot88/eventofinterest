@@ -3,7 +3,7 @@
 -- ============================================================
 
 SET client_min_messages = warning;
-DROP TABLE IF EXISTS users, events, itineraries, links, participants CASCADE;
+DROP TABLE IF EXISTS users, events, itineraries, links, participants, places, stages CASCADE;
 
 CREATE TABLE users (
     id             SERIAL PRIMARY KEY,
@@ -18,12 +18,13 @@ CREATE TABLE users (
 CREATE TABLE itineraries (
     id            SERIAL PRIMARY KEY,
     created_at    TIMESTAMP,
-    start_place   TEXT NOT NULL,
-    destination   TEXT NOT NULL,
+    start_place   TEXT,
+    destination   TEXT,
+    name          TEXT,
     description   TEXT,
-    -- stage_list    TEXT, -- Tappe itinerario  SPOSTATO IN TABELLA PONTE
-    -- stage_orders  TEXT, -- ? Ordine tappe SPOSTATO IN TABELLA PONT
-    notes         TEXT,
+    type          TEXT,
+    start_date    TIMESTAMP,
+    end_date      TIMESTAMP,
     user_id       INTEGER NOT NULL REFERENCES users(id)
 );
 
@@ -55,3 +56,19 @@ CREATE TABLE participants (
     notes         TEXT,
     event_id      INTEGER NOT NULL REFERENCES events(id)
 );
+
+CREATE TABLE places (
+    id            SERIAL PRIMARY KEY,
+    name          VARCHAR(50),
+    description   TEXT,
+    itinerary_id  INTEGER NOT NULL REFERENCES itineraries(id)
+);
+
+-- TABELLA PONTE: Tappe
+CREATE TABLE stages (
+    id             SERIAL PRIMARY KEY,
+    stage_number   INTEGER,
+    description    TEXT,
+    place_id       INTEGER NOT NULL REFERENCES places(id),
+    itinerary_id   INTEGER NOT NULL REFERENCES itineraries(id)
+)

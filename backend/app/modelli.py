@@ -8,7 +8,7 @@ from datetime import datetime
 from sqlalchemy import CHAR, DateTime, ForeignKey, Integer, Text, text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.database import Base
+from database import Base
 
 
 class UsersDB(Base):
@@ -71,3 +71,22 @@ class ParticipantsDB(Base):
     end_date: Mapped[datetime]
     notes: Mapped[str | None]
     event_id: Mapped[int] = mapped_column(ForeignKey("events.id"))
+
+
+class Places(Base):
+    __tablename__ = "places"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str | None]
+    description: Mapped[str | None]
+    itinerary_id: Mapped[int] = mapped_column(ForeignKey("itineraries.id"))
+
+
+class Stages(Base):
+    __tablename__ = "stages"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    stage_number: Mapped[int]
+    description: Mapped[str | None]
+    places_id: Mapped[int] = mapped_column(ForeignKey("places.id"))
+    itinerary_id: Mapped[int] = mapped_column(ForeignKey("itineraries.id"))
