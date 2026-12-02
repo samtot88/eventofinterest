@@ -1,25 +1,26 @@
-# from fastapi import APIRouter, Depends, FastAPI, HTTPException, status
-# from sqlalchemy import select
-# from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-# from database import get_db
-# from schemi import NewUser, User, UserSaved
-# from auth import check_hash
-# from pydantic import BaseModel, ConfigDict, Field
-# from sqlalchemy import select
-# from sqlalchemy.orm import Session
+from backend.app.schemi import Event, EventResponse
+from modelli import EventsDB, UsersDB
+from database import get_db
+from auth import check_hash, current_user
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-# router = APIRouter(prefix="/events", tags=["events"])
-
-
-# users: dict[str, UserSaved] = {}
+router = APIRouter(prefix="/events", tags=["events"])
 
 
-# @router.post("/signup", status_code=status.HTTP_201_CREATED)
-# def signupUser(dati: NewUser) -> User:
-#     if dati.email in users:
-#         raise HTTPException(status_code=409, detail="Email già presente")
-#     user = UserSaved(name=dati.name, surname=dati.surname, email=dati.email, password_hash=check_hash(dati.password))
-#     users[user.email] = user
-#     print(user)  # provvisoria: per vedere, nel terminale del server, cosa è finito nel dizionario
-#     return user
+@router.post("/event", status_code=status.HTTP_201_CREATED)
+def add_event(req: Event, db: Session = Depends(get_db)) -> EventResponse:
+    eventExist = db.scalar(select(EventsDB)
+        .where(EventsDB.title == req.title))
+    if eventExist is not None:
+        raise HTTPException(status_code=409, detail="Evento già presente")
+    event = EventsDB(req.model_dump())
+    print(event)
+    db.add(event)
+    db.commit()
+    db.refresh(event)
+    return event

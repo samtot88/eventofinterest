@@ -1,10 +1,3 @@
-""" Quattro strumenti, già pronti:
-
-    calcola_hash(password)                  la password diventa un'impronta (registrazione)
-    password_giusta(password, impronta)     True se la password è quella dell'impronta (login)
-    crea_biglietto(bambino_id)              il biglietto d'oro: un token JWT firmato (login)
-    bambino_corrente                        il controllore all'ingresso: si usa con Depends
-"""
 import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -17,8 +10,8 @@ from pwdlib import PasswordHash
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from database import get_db
-from modelli import UsersDB
+from app.database import get_db
+from app.modelli import UsersDB
 
 load_dotenv()
 SECRET_KEY = os.environ.get("SECRET_KEY")
@@ -59,14 +52,14 @@ def read_jwt(biglietto: str) -> str | None: #restituisce l'username o l'email
 
     return username
 
-# ============================================================ IL CONTROLLORE ALL'INGRESSO
+# ======== IL CONTROLLORE ALL'INGRESSO
 # Legge l'header «Authorization: Bearer <biglietto>».
 # Su /docs compare il lucchetto Authorize: lì si incolla il biglietto.
-controllore = HTTPBearer(auto_error=False)
+authGuard = HTTPBearer(auto_error=False)
 
 #restituisce l'oggetto user del DB
 def current_user(
-    credentials: HTTPAuthorizationCredentials | None = Depends(controllore),
+    credentials: HTTPAuthorizationCredentials | None = Depends(authGuard),
     db: Session = Depends(get_db),
 ) -> UsersDB:
     email = (

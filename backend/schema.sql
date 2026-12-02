@@ -8,8 +8,8 @@ DROP TABLE IF EXISTS users, events, itineraries, links, participants, places, st
 
 CREATE TABLE users (
     id             SERIAL PRIMARY KEY,
-    name           TEXT NOT NULL UNIQUE,
-    surname        TEXT NOT NULL UNIQUE,
+    name           TEXT NOT NULL,
+    surname        TEXT NOT NULL,
     email          TEXT NOT NULL UNIQUE,
     password_hash  TEXT NOT NULL,
     interests      TEXT,
@@ -26,20 +26,20 @@ CREATE TABLE itineraries (
     type          TEXT,
     start_date    TIMESTAMP,
     end_date      TIMESTAMP,
-    user_id       INTEGER NOT NULL REFERENCES users(id)
+    user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
 );
 
 CREATE TABLE events (
     id            SERIAL PRIMARY KEY,
-    title         TEXT NOT NULL UNIQUE,
-    type          CHAR(100),
+    title         TEXT NOT NULL,
+    type          TEXT,
     description   TEXT,
     location      TEXT,
     planned_date  TIMESTAMP,
     link          TEXT,
     status        TEXT NOT NULL DEFAULT 'TODO', -- FAVORITE | TODO | DONE
-    user_id       INTEGER NOT NULL REFERENCES users(id),
-    itinerary_id  INTEGER NOT NULL REFERENCES itineraries(id)
+    user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    itinerary_id  INTEGER NOT NULL REFERENCES itineraries(id) ON DELETE SET NULL
 );
 
 CREATE TABLE links (
@@ -47,7 +47,7 @@ CREATE TABLE links (
     title         TEXT NOT NULL UNIQUE,
     description   TEXT,
     event_id      INTEGER REFERENCES events(id),
-    itinerary_id  INTEGER REFERENCES itineraries(id)
+    itinerary_id  INTEGER REFERENCES itineraries(id) ON DELETE SET NULL
 );
 
 CREATE TABLE participants (
@@ -55,14 +55,14 @@ CREATE TABLE participants (
     start_date    TIMESTAMP NOT NULL,
     end_date      TIMESTAMP NOT NULL,
     notes         TEXT,
-    event_id      INTEGER NOT NULL REFERENCES events(id)
+    event_id      INTEGER NOT NULL REFERENCES events(id) ON DELETE SET NULL
 );
 
 CREATE TABLE places (
     id            SERIAL PRIMARY KEY,
     name          VARCHAR(50),
     description   TEXT,
-    itinerary_id  INTEGER NOT NULL REFERENCES itineraries(id)
+    itinerary_id  INTEGER NOT NULL REFERENCES itineraries(id) ON DELETE SET NULL
 );
 
 -- TABELLA PONTE: Tappe
@@ -70,6 +70,6 @@ CREATE TABLE stages (
     id             SERIAL PRIMARY KEY,
     stage_number   INTEGER,
     description    TEXT,
-    place_id       INTEGER NOT NULL REFERENCES places(id),
-    itinerary_id   INTEGER NOT NULL REFERENCES itineraries(id)
+    place_id       INTEGER NOT NULL REFERENCES places(id) ON DELETE SET NULL,
+    itinerary_id   INTEGER NOT NULL REFERENCES itineraries(id) ON DELETE SET NULL
 )

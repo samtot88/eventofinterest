@@ -1,21 +1,21 @@
 from datetime import datetime
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 ## DTO Response - Request
 
 class LoginRequest(BaseModel):
-    email: str
-    password: str
+    email: EmailStr
+    password: str = Field(max_length=128)
 
 
 class AuthToken(BaseModel):
     access_token: str
-    token_type: str
+    token_type: str = "bearer"
 
 class NewUser(BaseModel): #signup
     name: str = Field(min_length=3, max_length=30)
-    surname: str = Field(min_length=3, max_length=30)
+    surname: str = Field(min_length=1, max_length=30)
     email: str
     password: str = Field(min_length=8)
 
@@ -23,7 +23,7 @@ class User(BaseModel):
     id: int
     model_config = ConfigDict(from_attributes=True)
     name: str = Field(min_length=3, max_length=30)
-    surname: str = Field(min_length=3, max_length=30)
+    surname: str = Field(min_length=1, max_length=30)
     email: str
     interests: str | None = None
     role: str | None = 'USER'

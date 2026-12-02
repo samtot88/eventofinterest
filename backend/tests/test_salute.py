@@ -1,18 +1,5 @@
-# from fastapi.testclient import TestClient
-
-# from app.main import app
-
-# client = TestClient(app)
-
-
-# def test_salute():
-#     risposta = client.get("/salute")
-#     assert risposta.status_code == 200
-#     assert risposta.json() == {"stato": "ok"}
 from sqlalchemy import text
-
 from app.database import engine
-
 
 def test_salute(client):
     risposta = client.get("/salute")
