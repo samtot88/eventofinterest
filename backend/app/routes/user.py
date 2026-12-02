@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from modelli import UsersDB
-from database import get_db
-from schemi import AuthToken, LoginRequest, NewUser, User, UserSaved
-from auth import check_hash, check_psw, create_jwt, current_user
+from app.modelli import UsersDB
+from app.database import get_db
+from app.schemi import AuthToken, LoginRequest, NewUser, User, UserSaved
+from app.auth import check_hash, check_psw, create_jwt, current_user
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 

@@ -1,4 +1,5 @@
 import os
+import sys
 from pathlib import Path
 
 import psycopg
@@ -6,12 +7,16 @@ import pytest
 from fastapi.testclient import TestClient
 from psycopg import sql as pezzi_di_sql
 
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
 NOME_DB_TEST = "eventofinterest_test"
 os.environ["DATABASE_URL"] = f"postgresql+psycopg:///{NOME_DB_TEST}"  # prima di importare l'app!
 
 from app.main import app  # noqa: E402  (l'import sta dopo la riga sopra, di proposito)
 
-SCHEMA = Path(__file__).parent.parent / "schema.sql"
+SCHEMA = BACKEND_DIR / "schema.sql"
 
 
 @pytest.fixture(scope="session", autouse=True)
