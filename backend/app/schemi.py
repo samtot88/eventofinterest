@@ -56,7 +56,7 @@ class Event(BaseModel):
     link: str | None = None
     status: Literal["FAVORITE", "TODO", "DONE"] = "TODO"
     user_id: int
-    itinerary_id: int
+    itinerary_id: int | None = None
 
 
 class EventResponse(Event):

@@ -16,7 +16,7 @@ users: dict[str, UserSaved] = {}
 @router.post("/signup", status_code=status.HTTP_201_CREATED)
 def signup_user(dati: NewUser, db: Session = Depends(get_db)) -> User:
     user = db.scalar(select(UsersDB)
-        .where(UsersDB.email.strip().lower() == dati.email.strip().lower()))
+        .where(UsersDB.email == dati.email.strip().lower()))
     if user is not None:
         raise HTTPException(status_code=409, detail="Email già presente")
     user = UsersDB(name=dati.name, surname=dati.surname, email=dati.email, password_hash=check_hash(dati.password))
@@ -35,7 +35,7 @@ def signup_user(dati: NewUser, db: Session = Depends(get_db)) -> User:
 def login(req: LoginRequest, db: Session = Depends(get_db)) -> AuthToken:
     # user = users.get(req.email)
     user = db.scalar(select(UsersDB)
-    .where(UsersDB.email.strip().lower() == req.email.strip().lower()))
+    .where(UsersDB.email == req.email.strip().lower()))
 
     if user is None or not check_psw(req.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Email o password errati")

@@ -39,7 +39,7 @@ CREATE TABLE events (
     link          TEXT,
     status        TEXT NOT NULL DEFAULT 'TODO', -- FAVORITE | TODO | DONE
     user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    itinerary_id  INTEGER NOT NULL REFERENCES itineraries(id) ON DELETE SET NULL
+    itinerary_id  INTEGER REFERENCES itineraries(id) ON DELETE SET NULL
 );
 
 CREATE TABLE links (
