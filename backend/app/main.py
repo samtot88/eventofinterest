@@ -9,7 +9,7 @@ app = FastAPI(title="Event of Interest")
 ORIGINS = os.getenv(
     "ORIGINI_CONSENTITE",
     "http://localhost:3000",
-).split(",")
+).split(",") 
 
 
 app.add_middleware(
