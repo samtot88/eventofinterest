@@ -3,3 +3,4 @@ backend/.venv/
 .pytest_cache/
 backend/.env
 api.json
+frontend_
