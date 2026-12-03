@@ -23,7 +23,6 @@ def add_event(req: Event, db: Session = Depends(get_db), user: UsersDB = Depends
     if eventExist is not None:
         raise HTTPException(status_code=409, detail="Evento già presente")
     event = EventsDB(**req.model_dump())
-    print(event)
     db.add(event)
     db.commit()
     db.refresh(event)
@@ -90,11 +89,18 @@ def update_event(event_id: int, data: Event, db: Session = Depends(get_db), user
     db.refresh(event)
 
     # Aggiunge l'evento nello storico con status DONE e data pianificazione valorizzata
-    if data.status == Literal["DONE"] and data.planned_date is not None:
-        event_done = ParticipantsDB(start_date=data.planned_date, event_id=event_id)
-        db.add(event_done)
-        db.commit()
-        db.refresh(event_done)
+    if data.status == "DONE" and data.planned_date is not None:
+        already_done = db.scalar(
+            select(ParticipantsDB).where(ParticipantsDB.event_id == event_id)
+        )
+        if already_done is None:
+            event_done = ParticipantsDB(
+                start_date=data.planned_date,
+                end_date=data.planned_date,
+                event_id=event_id,
+            )
+            db.add(event_done)
+            db.commit()
 
     return event
 

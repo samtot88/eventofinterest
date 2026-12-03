@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.auth import current_user
 from app.database import get_db
-from app.modelli import ItinerariesDB, UsersDB
+from app.modelli import ItinerariesDB, ParticipantsDB, PlacesDB, UsersDB
 from app.schemi import Itinerary, ItineraryResponse
 
 router = APIRouter(prefix="/itinerary", tags=["itinerary"])
