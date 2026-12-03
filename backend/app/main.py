@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -5,9 +6,15 @@ from app.routes import event, itineraries, links, participants, places, user
 
 app = FastAPI(title="Event of Interest")
 
+ORIGINS = os.getenv(
+    "ORIGINI_CONSENTITE",
+    "http://localhost:3000",
+).split(",")
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
