@@ -1,5 +1,5 @@
 backend/.venv/
 **/__pycache__/
 .pytest_cache/
-backend/.env/
+backend/.env
 api.json
