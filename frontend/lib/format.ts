@@ -39,10 +39,21 @@ export function formatDateTime(value?: string | null): string {
 }
 
 /** Restituisce l'host di un URL (per mostrare link compatti) */
+/**
+ * Rende assoluto un indirizzo: "www.sito.it/x" → "https://www.sito.it/x".
+ * Senza protocollo il browser lo tratterebbe come percorso relativo
+ * (http://localhost:3000/www.sito.it/x).
+ */
+export function toUrl(url: string): string {
+  const trimmed = url.trim()
+  if (!trimmed || /^[a-z][a-z\d+.-]*:/i.test(trimmed)) return trimmed
+  return `https://${trimmed.replace(/^\/+/, "")}`
+}
+
 export function hostname(url?: string | null): string {
   if (!url) return ""
   try {
-    return new URL(url).hostname.replace(/^www\./, "")
+    return new URL(toUrl(url)).hostname.replace(/^www\./, "")
   } catch {
     return url
   }

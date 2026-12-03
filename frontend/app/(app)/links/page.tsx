@@ -17,7 +17,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { useCurrentUser } from "@/lib/auth"
-import { hostname } from "@/lib/format"
+import { hostname, toUrl } from "@/lib/format"
 import { eventApi, itineraryApi, linkApi } from "@/lib/services"
 import type {
   EventResponse,
@@ -238,7 +238,7 @@ export default function LinksPage() {
                 <IconChip icon={GlobeIcon} />
                 <div className="min-w-0 flex-1">
                   <a
-                    href={link.title}
+                    href={toUrl(link.title)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex max-w-full items-center gap-1.5 font-medium hover:text-primary hover:underline"
@@ -371,7 +371,7 @@ function LinkForm({
     const form = new FormData(e.currentTarget)
     const payload: Link = {
       // il contratto non ha un campo url: l'indirizzo va nel titolo
-      title: String(form.get("url")).trim(),
+      title: toUrl(String(form.get("url"))),
       description: String(form.get("description")).trim() || null,
       event_id: eventId === NONE ? null : Number(eventId),
       itinerary_id: itineraryId === NONE ? null : Number(itineraryId),
@@ -414,7 +414,7 @@ function LinkForm({
           <Input
             id="url"
             name="url"
-            type="url"
+            type="text"
             defaultValue={link?.title ?? ""}
             placeholder="https://www.instagram.com/p/…"
             required

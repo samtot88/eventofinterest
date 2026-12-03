@@ -11,7 +11,7 @@ import {
   Trash2Icon,
 } from "lucide-react"
 import { getCategory, STATUSES } from "@/lib/categories"
-import { formatDateTime, hostname } from "@/lib/format"
+import { formatDateTime, hostname, toUrl } from "@/lib/format"
 import type { EventResponse, EventStatus } from "@/lib/types"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -126,7 +126,7 @@ export function EventCard({
             <li className="flex items-center gap-2">
               <ExternalLinkIcon className="size-4 shrink-0" />
               <a
-                href={event.link}
+                href={toUrl(event.link)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="truncate text-primary hover:underline"
