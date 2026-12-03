@@ -21,8 +21,6 @@ if not SECRET_KEY:
 ALGORITMO = "HS256"
 
 
-# ============================================================ LE PASSWORD
-# recommended(): argon2, con le impostazioni sicure scelte da chi ne sa.
 password_hash = PasswordHash.recommended()
 
 def check_hash(password: str) -> str:
@@ -52,9 +50,7 @@ def read_jwt(biglietto: str) -> str | None: #restituisce l'username o l'email
 
     return username
 
-# ======== IL CONTROLLORE ALL'INGRESSO
-# Legge l'header «Authorization: Bearer <biglietto>».
-# Su /docs compare il lucchetto Authorize: lì si incolla il biglietto.
+
 authGuard = HTTPBearer(auto_error=False)
 
 #restituisce l'oggetto user del DB
