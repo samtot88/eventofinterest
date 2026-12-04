@@ -2,8 +2,8 @@
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { CompassIcon } from "lucide-react"
 import { useAuth } from "@/lib/auth"
+import { Logo } from "@/components/logo"
 import { FullPageLoader } from "@/components/full-page-loader"
 
 export default function AuthLayout({
@@ -24,9 +24,7 @@ export default function AuthLayout({
   return (
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted/40 px-4 py-10">
       <div className="flex items-center gap-2 text-lg font-semibold">
-        <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-          <CompassIcon className="size-5" />
-        </span>
+        <Logo className="size-8" />
         Event of Interest
       </div>
       <div className="w-full max-w-sm">{children}</div>

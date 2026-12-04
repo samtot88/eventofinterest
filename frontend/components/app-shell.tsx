@@ -3,7 +3,8 @@
 import { useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { CompassIcon, LogOutIcon } from "lucide-react"
+import { LogOutIcon } from "lucide-react"
+import { Logo } from "@/components/logo"
 import { useAuth } from "@/lib/auth"
 import { SECTIONS, sectionFromPath } from "@/lib/sections"
 import { cn } from "@/lib/utils"
@@ -69,9 +70,7 @@ function UserMenu({ compact = false }: { compact?: boolean }) {
 function Brand() {
   return (
     <Link href="/events" className="flex items-center gap-2 font-semibold">
-      <span className="flex size-8 items-center justify-center rounded-lg bg-linear-to-br from-orange-500 to-violet-600 text-white">
-        <CompassIcon className="size-4.5" />
-      </span>
+      <Logo />
       Event of Interest
     </Link>
   )
